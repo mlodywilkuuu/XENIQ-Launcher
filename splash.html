@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>XENIQ</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #21143d, #10101e 55%, #090b12);
+  color: white;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.orb {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  position: relative;
+  background: radial-gradient(circle at 32% 28%, #f0ddff 0%, #bd8cff 15%, #8846e8 42%, #4b1b9c 72%, #180a36 100%);
+  box-shadow:
+    0 0 25px #a76aff,
+    0 0 65px #823cff99,
+    inset -12px -15px 25px #17052f,
+    inset 8px 8px 20px #ffffff66;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+.orb::after {
+  content: "";
+  position: absolute;
+  width: 35px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff88;
+  filter: blur(9px);
+  top: 20px;
+  left: 22px;
+  transform: rotate(-35deg);
+}
+
+.brand {
+  margin-top: 40px;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 7px;
+  text-shadow: 0 0 25px #9b65ff66;
+}
+
+.subtitle {
+  margin-top: 10px;
+  color: #a99abb;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.loader {
+  width: 230px;
+  height: 4px;
+  margin-top: 38px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #ffffff18;
+}
+
+.loader::after {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #7544d8, #c19aff);
+  animation: loading 1.4s ease-in-out infinite;
+}
+
+.status {
+  margin-top: 17px;
+  color: #817a91;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) scale(1.12) rotate(12deg);
+  }
+}
+
+@keyframes loading {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(360%); }
+}
+</style>
+</head>
+<body>
+  <div class="content">
+    <div class="orb"></div>
+    <div class="brand">XENIQ</div>
+    <div class="subtitle">YOUR GAME UNIVERSE</div>
+    <div class="loader"></div>
+    <div class="status">URUCHAMIANIE</div>
+  </div>
+</body>
+</html>
+

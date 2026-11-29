@@ -1,0 +1,91 @@
+﻿* { box-sizing: border-box; }
+:root { font-family: "Segoe UI", Arial, sans-serif; color: #f3f4fa; background: #090b12; }
+body { margin: 0; min-height: 100vh; display: flex; background: #090b12; }
+button { font: inherit; cursor: pointer; }
+.sidebar { width: 245px; flex-shrink: 0; background: #0e111b; border-right: 1px solid #202332; padding: 28px 17px 18px; display: flex; flex-direction: column; min-height: 100vh; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 900; letter-spacing: 2px; padding: 0 9px 45px; }
+.brand span { color: #9298aa; margin-left: 5px; }
+.brand-icon { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg,#9c64ff,#5a48d9); box-shadow: 0 5px 25px #7652f655; font-size: 22px; }
+.menu-label { color: #60677c; font-size: 10px; font-weight: 800; letter-spacing: 1.7px; padding: 0 12px 12px; }
+.nav { display: flex; align-items: center; gap: 13px; border: 0; color: #9299ac; background: transparent; padding: 12px; border-radius: 9px; text-align: left; width: 100%; font-size: 15px; margin-bottom: 5px; transition: .2s; }
+.nav:hover { background: #1b2030; color: white; }
+.nav.active { color: white; background: #7956e9; box-shadow: 0 5px 20px #7956e933; }
+.nav > span { font-size: 13px; }
+.platforms-label { margin-top: 37px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-left: 3px; }
+.steam { background: #65a9ed; }.epic { background: white; }.ea { background: #f06c83; }.ubi { background: #62c9ae; }
+.sidebar-bottom { margin-top: auto; }
+.profile { margin-top: 20px; border-top: 1px solid #242838; padding: 20px 4px 0; display: flex; align-items: center; gap: 11px; }
+.avatar { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 50%; background: #35304e; color: #c3a7ff; font-weight: 800; }
+.profile strong,.profile small { display: block; font-size: 12px; }.profile small { color: #70788e; margin-top: 4px; }
+.online { width: 7px; height: 7px; border-radius: 50%; background: #54d6a0; margin-left: auto; }
+.main { flex: 1; min-width: 0; }
+.topbar { height: 83px; padding: 0 4.5%; border-bottom: 1px solid #202332; display: flex; justify-content: space-between; align-items: center; }
+.breadcrumb { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; color: #777f94; }.breadcrumb span { margin: 0 12px; color: #41475a; }.breadcrumb b { color: #f3f4fa; letter-spacing: 0; }
+.top-actions { display: flex; align-items: center; gap: 13px; }
+.search { background: #151927; border: 1px solid #272c3e; height: 39px; width: 225px; border-radius: 8px; display: flex; align-items: center; padding: 0 12px; color: #9299ac; font-size: 22px; }
+.search input { background: none; border: 0; outline: 0; color: white; width: 100%; padding-left: 8px; font-size: 12px; }
+.icon-button { border: 1px solid #282d3e; background: #151927; color: #aeb4c6; border-radius: 8px; width: 39px; height: 39px; }
+.content { max-width: 1450px; margin: auto; padding: 35px 4.5%; }
+.hero { height: 310px; position: relative; overflow: hidden; border: 1px solid #37304f; border-radius: 15px; background: radial-gradient(ellipse at 77% 55%,#3a246f 0%,#201a43 28%,#15182b 60%,#121521 100%); padding: 42px 45px; }
+.hero:after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#121521 5%,transparent 80%); pointer-events: none; }
+.hero-content { position: relative; z-index: 2; }
+.eyebrow { color: #a38aff; font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+.live-dot { width: 7px; height: 7px; background: #8d71ff; border-radius: 50%; display: inline-block; margin-right: 7px; box-shadow: 0 0 10px #9b76ff; }
+h1 { font-size: 43px; line-height: 1.08; letter-spacing: -1.7px; margin: 17px 0 11px; }
+h1 span { color: #a58bff; }
+.hero p { color: #9da2b5; font-size: 12px; line-height: 1.8; }
+.primary-button { background: #8a67f3; color: white; border: 0; border-radius: 7px; padding: 12px 17px; margin-top: 10px; font-weight: 700; font-size: 12px; box-shadow: 0 6px 25px #8a67f344; }
+.primary-button span { margin-left: 18px; }
+.hero-art { border: none !important; background: transparent !important; box-shadow: none !important; }
+.hero-art:before, .hero-art:after { display: none !important; }
+.hero-art:after { display: none !important; }
+.hero-symbol { font-size: 210px; font-weight: 900; color: #b7a0ff; text-shadow: 0 0 60px #9e6dff88; transform: skew(-9deg); }
+.orb { position: absolute; width: 13px; height: 13px; background: #b59aff; border-radius: 50%; box-shadow: 0 0 20px #ad83ff; }.orb-one { top: 72px; right: 85px; }.orb-two { bottom: 80px; left: 40px; }
+.hero-caption { position: absolute; bottom: 65px; font-size: 9px; letter-spacing: 4px; color: #b8a5ee; }
+.hero-number { position: absolute; right: 25px; bottom: 20px; font-size: 10px; color: #79738e; letter-spacing: 2px; z-index: 2; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; margin: 36px 0 18px; }
+h2 { font-size: 23px; margin: 7px 0 0; letter-spacing: -.5px; }
+.text-button { border: 0; background: none; color: #a48aff; font-size: 11px; font-weight: 700; }
+.filters { display: flex; gap: 8px; margin-bottom: 17px; }
+.filter { background: #151927; border: 1px solid #292e40; color: #8f96aa; border-radius: 6px; padding: 8px 14px; font-size: 11px; }
+.filter.active { background: #7956e9; border-color: #7956e9; color: white; }
+.games { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.game-card { background: #121622; border: 1px solid #252a3b; border-radius: 10px; overflow: hidden; transition: .2s; min-width: 0; }
+.game-card:hover { transform: translateY(-4px); border-color: #7157cb; }
+.game-art { height: 155px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.game-art:after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#090b12aa,transparent 65%); }
+.cyber { background: radial-gradient(circle at 70% 40%,#e09a2e,#853c30 35%,#25182b 75%); }
+.gta { background: radial-gradient(circle at 70% 20%,#e9b48c,#6d8b66 40%,#1e2b30 90%); }
+.fc { background: radial-gradient(circle at 70% 30%,#5ca78b,#28534d 40%,#172b32 90%); }
+.game-tag { position: absolute; top: 12px; left: 12px; z-index: 1; background: #11131bcc; padding: 5px 7px; border-radius: 3px; font-size: 8px; letter-spacing: 1px; color: #d3c7f5; }
+.art-title { font-size: 30px; font-weight: 1000; letter-spacing: -2px; color: #f9d55d; text-shadow: 2px 3px #20152a; z-index: 1; transform: skew(-7deg); }
+.art-title span { color: white; }.art-title small { display: block; text-align: right; font-size: 16px; }
+.gta-title { color: white; font-size: 23px; font-weight: 1000; text-align: center; line-height: .9; text-shadow: 2px 3px #293b31; z-index: 1; }.gta-title span { color: #8de17c; }.gta-title small { display: block; font-size: 26px; }
+.fc-title { color: white; font-size: 16px; font-weight: 900; text-align: center; z-index: 1; letter-spacing: 2px; }.fc-title strong { font-size: 48px; display: block; line-height: 1; }.fc-title small { font-size: 8px; }
+.game-info { padding: 14px; display: flex; align-items: center; justify-content: space-between; }.game-info h3 { margin: 0; font-size: 12px; }.game-info p { margin: 5px 0 0; color: #81899e; font-size: 10px; }
+.play-button { width: 34px; height: 34px; border: 1px solid #7956e9; color: white; background: #7956e9; border-radius: 7px; }
+.empty-state { color: #9299ac; padding: 30px; text-align: center; }
+.bottom-panel { margin-top: 27px; padding: 17px 20px; border: 1px solid #252a3b; border-radius: 9px; display: flex; justify-content: space-between; align-items: center; background: #10141f; }
+.bottom-panel strong { font-size: 11px; }.bottom-panel p { margin: 5px 0 0 15px; color: #7d859a; font-size: 10px; }.version { color: #9e8ae0; font-size: 10px; letter-spacing: 1px; }.version span { color: #6f778b; margin-left: 8px; }
+@media(max-width:1100px) { .sidebar { width: 205px; }.content { padding-left: 3%; padding-right: 3%; }.hero-art { border: none !important; background: transparent !important; box-shadow: none !important; }.games { gap: 10px; } }
+
+/* LOGO NOVA PLAY */
+.brand-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  margin: -10px;
+  filter: drop-shadow(0 0 12px #8055ff88);
+  mix-blend-mode: screen;
+}
+
+.hero-symbol {
+  width: 370px;
+  height: 370px;
+  object-fit: contain;
+  transform: none;
+  filter: drop-shadow(0 0 30px #8055ff88);
+  mix-blend-mode: screen;
+}
+

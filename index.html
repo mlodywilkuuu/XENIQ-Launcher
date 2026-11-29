@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XENIQ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img class="brand-logo" src="assets/nova-logo.jpg" alt="XENIQ">
+      <div>NOVA<span>PLAY</span></div>
+    </div>
+
+    <div class="menu-label">MENU GŁÓWNE</div>
+    <button class="nav active" data-page="home">⌂ <span>Strona główna</span></button>
+    <button class="nav" data-page="library">▤ <span>Biblioteka</span></button>
+    <button class="nav" data-page="downloads">⇩ <span>Pobieranie</span></button>
+    <button class="nav" data-page="store">◈ <span>Sklep</span></button>
+
+    <div class="menu-label platforms-label">PLATFORMY</div>
+    <button class="nav platform" data-page="steam"><i class="dot steam"></i><span>Steam</span></button>
+    <button class="nav platform" data-page="epic"><i class="dot epic"></i><span>Epic Games</span></button>
+    <button class="nav platform" data-page="ea"><i class="dot ea"></i><span>EA App</span></button>
+    <button class="nav platform" data-page="ubisoft"><i class="dot ubi"></i><span>Ubisoft</span></button>
+
+    <div class="sidebar-bottom">
+      <button class="nav" data-page="settings">⚙ <span>Ustawienia</span></button>
+      <div class="profile">
+        <div class="avatar">G</div>
+        <div><strong>Gracz</strong><small>Moje konto</small></div>
+        <span class="online"></span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumb">XENIQ <span>/</span> <b id="pageName">Strona główna</b></div>
+      <div class="top-actions">
+        <div class="search">⌕ <input id="search" placeholder="Szukaj gier..."></div>
+        <button class="icon-button" title="Powiadomienia">♧</button>
+        <button class="icon-button" title="Ustawienia" data-goto="settings">⚙</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="live-dot"></span> TWOJE CENTRUM GIER</div>
+          <h1>Wszystkie gry.<br><span>Jedno miejsce.</span></h1>
+          <p>Twoja biblioteka, ulubione tytuły i gamingowy świat<br>zebrane w jednym launcherze.</p>
+          <button class="primary-button" id="libraryButton">Otwórz bibliotekę <span>→</span></button>
+        </div>
+        <div class="hero-art">
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+          <img class="hero-symbol" src="assets/nova-logo.jpg" alt="XENIQ">
+          <div class="hero-caption">YOUR GAME SPACE</div>
+        </div>
+        <div class="hero-number">01 / 04</div>
+      </div>
+
+      <div class="section-heading">
+        <div><div class="eyebrow">TWOJE CENTRUM DOWODZENIA</div><h2>Twoja biblioteka</h2></div>
+        <button class="text-button" id="allGames">Zobacz wszystkie →</button>
+      </div>
+
+      <div class="filters">
+        <button class="filter active" data-filter="all">Wszystkie</button>
+        <button class="filter" data-filter="action">Akcja</button>
+        <button class="filter" data-filter="rpg">RPG</button>
+        <button class="filter" data-filter="sport">Sport</button>
+      </div>
+
+      <div class="games" id="games">
+        <article class="game-card" data-category="action" data-name="Cyberpunk 2077">
+          <div class="game-art cyber">
+            <span class="game-tag">PRZYKŁADOWA GRA</span>
+            <div class="art-title">CYBER<span>PUNK</span><small>2077</small></div>
+          </div>
+          <div class="game-info"><div><h3>Cyberpunk 2077</h3><p>Akcja · RPG</p></div><button class="play-button" data-game="Cyberpunk 2077">▶</button></div>
+        </article>
+
+        <article class="game-card" data-category="action" data-name="Grand Theft Auto V">
+          <div class="game-art gta">
+            <span class="game-tag">PRZYKŁADOWA GRA</span>
+            <div class="gta-title">GRAND<br>THEFT <span>AUTO</span><small>V</small></div>
+          </div>
+          <div class="game-info"><div><h3>Grand Theft Auto V</h3><p>Akcja · Przygodowa</p></div><button class="play-button" data-game="Grand Theft Auto V">▶</button></div>
+        </article>
+
+        <article class="game-card" data-category="sport" data-name="EA Sports FC">
+          <div class="game-art fc">
+            <span class="game-tag">PRZYKŁADOWA GRA</span>
+            <div class="fc-title">EA SPORTS<br><strong>FC</strong><small>FOOTBALL CLUB</small></div>
+          </div>
+          <div class="game-info"><div><h3>EA Sports FC</h3><p>Sport · Piłka nożna</p></div><button class="play-button" data-game="EA Sports FC">▶</button></div>
+        </article>
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>Nie znaleziono gier.</div>
+
+      <div class="bottom-panel">
+        <div><span class="live-dot"></span><strong>Twoja przestrzeń gamingowa</strong><p>Launcher jest gotowy na rozbudowę.</p></div>
+        <div class="version">XENIQ <span>v0.1.0</span></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const navs = document.querySelectorAll(".nav");
+    const pageName = document.getElementById("pageName");
+    const games = document.getElementById("games");
+    const cards = [...document.querySelectorAll(".game-card")];
+    const search = document.getElementById("search");
+    const empty = document.getElementById("emptyState");
+
+    function showPage(page, label) {
+      navs.forEach(n => n.classList.toggle("active", n.dataset.page === page));
+      pageName.textContent = label;
+      if (page === "home" || page === "library") {
+        games.style.display = "grid";
+        document.querySelector(".filters").style.display = "flex";
+        document.querySelector(".section-heading h2").textContent =
+          page === "home" ? "Twoja biblioteka" : "Wszystkie gry";
+      } else {
+        games.style.display = "none";
+        document.querySelector(".filters").style.display = "none";
+        document.querySelector(".section-heading h2").textContent = label;
+      }
+    }
+
+    navs.forEach(n => n.addEventListener("click", () => {
+      showPage(n.dataset.page, n.querySelector("span")?.textContent || n.dataset.page);
+    }));
+
+    document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => {
+      showPage(b.dataset.goto, "Ustawienia");
+    }));
+
+    document.getElementById("libraryButton").onclick = () => showPage("library", "Biblioteka");
+    document.getElementById("allGames").onclick = () => showPage("library", "Biblioteka");
+
+    function filterGames() {
+      const term = search.value.toLowerCase();
+      const category = document.querySelector(".filter.active").dataset.filter;
+      let count = 0;
+      cards.forEach(card => {
+        const match = card.dataset.name.toLowerCase().includes(term);
+        const categoryMatch = category === "all" || card.dataset.category === category;
+        card.style.display = match && categoryMatch ? "" : "none";
+        if (match && categoryMatch) count++;
+      });
+      empty.hidden = count !== 0;
+    }
+
+    search.addEventListener("input", filterGames);
+    document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
+      document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+      button.classList.add("active");
+      filterGames();
+    }));
+
+    document.querySelectorAll(".play-button").forEach(button => button.addEventListener("click", () => {
+      alert(button.dataset.game + "\\n\\nTo jest przykładowa karta gry. W kolejnych etapach dodamy prawdziwe instalowanie i uruchamianie gier.");
+    }));
+  </script>
+</body>
+</html>
+
+
